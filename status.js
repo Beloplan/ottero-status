@@ -180,14 +180,15 @@
     var logo = '<a class="logo" href="https://ottero.be/"><span class="logo-mark is-svg">' + MARK + '</span><span class="logo-word">Ottero</span>';
     return '<nav class="site-nav" aria-label="Site"><div class="wrap"><a class="logo" href="/"><span class="logo-mark is-svg">' + MARK +
       '</span><span class="logo-word">Ottero</span> <span class="logo-sub">status</span></a>' +
-      '<div class="right"><button type="button" class="theme-switch" aria-label="Light or dark">' + SUN + MOON + "</button>"  + '</div></div></nav>' +
+      '<div class="right"><button type="button" class="theme-switch" aria-label="Light or dark">' + SUN + MOON + "</button>" +
+      '<a class="btn btn-line" href="mailto:status@ottero.be?subject=Subscribe%20to%20status%20updates"><span>Subscribe<span class="long"> to updates</span></span></a></div></div></nav>' +
       '<div class="wrap narrow"><section class="status-top"><div class="state"><i></i><h1>Checking the systems</h1></div>' +
       '<div class="row"><p id="ot-checked">Checked every 5 minutes, from outside our network</p></div></section>' +
       '<div class="comps" id="ot-comps"></div>' +
       '<section class="incidents"><h2>Recent incidents</h2><div id="ot-incs" class="incs"></div></section></div>' +
       '<footer class="site-foot"><div class="wrap">' + logo + '</a><a href="https://ottero.be/">ottero.be</a>' +
-      '' +
-      '<span class="spacer"></span></div></footer>';
+      '<a href="mailto:contact@ottero.be">Support</a>' +
+      '<span class="spacer">contact@ottero.be</span></div></footer>';
   }
 
   /* ---------- the light/dark switch, the landing's own ("ottero-theme") ---------- */
