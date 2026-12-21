@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Ottero web app",
+    "url": "https://ottero.be/",
+    "icon": "https://icons.duckduckgo.com/ip3/ottero.be.ico",
+    "slug": "ottero-web-app",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 378,
+    "timeDay": 378,
+    "timeWeek": 378,
+    "timeMonth": 378,
+    "timeYear": 378,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Ottero API",
+    "url": "https://ottero.be/actuator/health",
+    "icon": "https://icons.duckduckgo.com/ip3/ottero.be.ico",
+    "slug": "ottero-api",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 373,
+    "timeDay": 373,
+    "timeWeek": 373,
+    "timeMonth": 373,
+    "timeYear": 373,
+    "dailyMinutesDown": {}
+  }
+]
