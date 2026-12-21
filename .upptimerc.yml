@@ -1,0 +1,34 @@
+owner: Beloplan
+repo: ottero-status
+
+sites:
+  - name: Ottero web app
+    url: https://ottero.be/
+  - name: Ottero API
+    url: https://ottero.be/actuator/health
+
+status-website:
+  cname: status.ottero.be
+  logoUrl: https://status.ottero.be/ottero-icon.svg
+  favicon: https://status.ottero.be/ottero-icon.svg
+  themeUrl: https://status.ottero.be/ottero.css
+  # Upptime hard-codes an emoji in front of the overall status line; Ottero never shows emoji.
+  js: |
+    new MutationObserver(function(){document.querySelectorAll('article').forEach(function(a){var n=a.firstChild;if(n&&n.nodeType===3&&/^[☀-➿\uD83C-􏰀-\uDFFF\s]+$/.test(n.nodeValue)){n.nodeValue='';}});}).observe(document.documentElement,{childList:true,subtree:true});
+    (function(){
+    var root=document.documentElement;
+    try{var t=localStorage.getItem("ottero-theme");if(t==="light"||t==="dark")root.setAttribute("data-theme",t);}catch(e){}
+    var s=document.createElement("script");s.src="https://status.ottero.be/status.js";s.defer=true;document.head.appendChild(s);
+    })();
+  name: Ottero status
+  introTitle: "Ottero status"
+  introMessage: "Live availability of Ottero, with planned maintenance and past incidents. Maintenance is announced here at least 7 days ahead. For notices by email, write to status@ottero.be."
+  navbar:
+    - title: Status
+      href: /
+    - title: Ottero
+      href: https://ottero.be/
+
+# Plain text, no emoji: the Ottero UI never uses emoji.
+i18n:
+  liveStatus: "Live status"
