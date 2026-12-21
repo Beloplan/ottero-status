@@ -1,0 +1,211 @@
+/* Ottero status: the look of the Ottero web app (graphite palette, Geist), on top of Upptime's own markup.
+   One file for both themes (Upptime loads a single themeUrl). Light is the default; dark follows the device
+   (prefers-color-scheme) until the visitor uses the switch, which sets data-theme on <html> and is remembered
+   ("ottero-theme"). The page itself is drawn by status.js into #ot-status; Upptime's own page is hidden once
+   it has drawn (html.ot-on) and keeps the restyle below if the script never runs. */
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('/fonts/Geist-Variable.woff2') format('woff2-variations'); }
+
+:root {
+  --canvas: #F7F7F8; --surface: #FFFFFF; --sunken: #F2F2F4; --line: #ECECF0; --line-strong: #E2E2E7;
+  --ink: #16161A; --muted: #53535C; --faint: #6B6B75; --brand: #18181B; --brand-soft: #EDEDF0; --on-brand: #FFFFFF;
+  --good: #0B7A60; --good-soft: #E2F3EE; --warn: #965A06; --warn-soft: #FBF1DE; --crit: #B42318; --crit-soft: #FCEAE8;
+  --graph-filter: none; --graph-opacity: 1;
+  --font: 'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step--1: 0.8125rem; --step-0: 1rem; --step-2: 1.5rem; --step-3: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --radius: 12px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+  /* Upptime's own variables */
+  --body-background-color: var(--canvas); --body-text-color: var(--ink);
+  --card-background-color: var(--surface); --nav-background-color: var(--canvas);
+  --nav-border-bottom-color: var(--line); --nav-current-border-bottom-color: var(--ink);
+  --card-border-color: var(--line);
+  --down-border-left-color: var(--crit); --down-background-color: var(--crit-soft);
+  --degraded-border-left-color: var(--warn); --up-border-left-color: var(--good);
+  --tag-color: var(--on-brand); --tag-up-background-color: var(--good); --tag-down-background-color: var(--crit);
+  --tag-degraded-background-color: var(--warn); --change-background-color: var(--warn);
+  --error-button-border-color: var(--brand); --error-button-background-color: var(--brand); --error-button-color: var(--on-brand);
+  --submit-button-border-color: var(--brand); --submit-button-background-color: var(--brand); --submit-button-color: var(--on-brand);
+  --ot-ink: var(--ink); --ot-muted: var(--muted); --ot-brand: var(--brand); --ot-good: var(--good); --ot-warn: var(--warn); --ot-crit: var(--crit);
+  --ot-sunken: var(--sunken); --ot-faint: var(--faint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0F0F12; --surface: #212127; --sunken: #2A2A31; --line: #2E2E35; --line-strong: #3A3A42;
+    --ink: #EDEDF0; --muted: #A6A6B0; --faint: #9797A2; --brand: #EDEDF0; --brand-soft: #2C2C33; --on-brand: #111113;
+    --good: #3CC8A0; --good-soft: #10291F; --warn: #E5A84A; --warn-soft: #2B2214; --crit: #F07A6A; --crit-soft: #2E1916;
+    --graph-filter: invert(1) hue-rotate(180deg); --graph-opacity: .85;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0F0F12; --surface: #212127; --sunken: #2A2A31; --line: #2E2E35; --line-strong: #3A3A42;
+  --ink: #EDEDF0; --muted: #A6A6B0; --faint: #9797A2; --brand: #EDEDF0; --brand-soft: #2C2C33; --on-brand: #111113;
+  --good: #3CC8A0; --good-soft: #10291F; --warn: #E5A84A; --warn-soft: #2B2214; --crit: #F07A6A; --crit-soft: #2E1916;
+  --graph-filter: invert(1) hue-rotate(180deg); --graph-opacity: .85;
+  color-scheme: dark;
+}
+
+html:not(.ot-on) body { font-family: 'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+html:not(.ot-on) h1,
+html:not(.ot-on) h2,
+html:not(.ot-on) h3,
+html:not(.ot-on) h4 { font-weight: 620; letter-spacing: -0.02em; }
+html:not(.ot-on) h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); letter-spacing: -0.03em; }
+html:not(.ot-on) h2 { font-size: 1.35rem; margin-top: 2.5rem; }
+html:not(.ot-on) .container { max-width: 880px; padding: 0 20px; }
+html:not(.ot-on) nav { border-bottom: 1px solid var(--nav-border-bottom-color); }
+html:not(.ot-on) nav a { text-decoration: none; }
+html:not(.ot-on) [aria-current] { font-weight: 600; }
+html:not(.ot-on) .logo img,
+html:not(.ot-on) nav img { border-radius: 8px; }
+html:not(.ot-on) .lead,
+html:not(.ot-on) p { color: var(--ot-muted); line-height: 1.55; }
+html:not(.ot-on) article {
+  background: var(--card-background-color);
+  border: 1px solid var(--card-border-color);
+  border-left-width: 1px;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(16 16 20 / .04);
+  padding: 18px 20px;
+}
+html:not(.ot-on) article + article { margin-top: 10px; }
+html:not(.ot-on) article.up,
+html:not(.ot-on) article.down,
+html:not(.ot-on) article.degraded { border-left-width: 1px; }
+html:not(.ot-on) article.down { box-shadow: inset 3px 0 0 var(--down-border-left-color); }
+html:not(.ot-on) article.degraded { box-shadow: inset 3px 0 0 var(--degraded-border-left-color); }
+html:not(.ot-on) article h4,
+html:not(.ot-on) article h3 { font-weight: 600; letter-spacing: -0.01em; }
+html:not(.ot-on) article.link a::after { border-radius: 14px; }
+html:not(.ot-on) .tag { border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: 0; padding: 2px 10px; text-transform: none; }
+html:not(.ot-on) .live-status { border-radius: 14px; }
+html:not(.ot-on) dl dt { color: var(--ot-muted); font-weight: 500; }
+html:not(.ot-on) code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9em; }
+html:not(.ot-on) a.error-button,
+html:not(.ot-on) .submit-button { border-radius: 999px; font-weight: 600; padding-inline: 18px; }
+html:not(.ot-on) article .graph { border-radius: 8px; }
+/* Upptime draws a thick coloured left border on cards; one hairline everywhere instead. */
+html:not(.ot-on) article,
+html:not(.ot-on) .live-status,
+html:not(.ot-on) article.up,
+html:not(.ot-on) article.down,
+html:not(.ot-on) article.degraded { border: 1px solid var(--card-border-color) !important; }
+html:not(.ot-on) .live-status { background: var(--card-background-color); padding: 14px 18px; font-weight: 600; color: var(--ot-ink); }
+
+/* ── The page (status.js) ────────────────────────────────────────────────────── */
+html.ot-on #sapper { display: none; }
+html.ot-on body { padding-bottom: 0; margin: 0; background: var(--canvas); color: var(--ink); }
+#ot-status { font-family: var(--font); font-size: var(--step-0); line-height: 1.55; -webkit-font-smoothing: antialiased; font-optical-sizing: auto; }
+#ot-status *, #ot-status *::before, #ot-status *::after { box-sizing: border-box; }
+#ot-status h1, #ot-status h2 { text-wrap: balance; margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
+#ot-status p { margin: 0; }
+#ot-status a { color: inherit; }
+#ot-status :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+#ot-status .num { font-variant-numeric: tabular-nums; }
+#ot-status .wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+#ot-status .narrow { max-width: 760px; }
+
+#ot-status .site-nav { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 92%, transparent); }
+#ot-status .site-nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+#ot-status .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 650; font-size: 1.0625rem; letter-spacing: -0.01em; text-decoration: none; }
+#ot-status .logo-mark.is-svg { color: #B84A32; width: 28px; height: 28px; display: block; flex: none; }
+#ot-status .logo-mark.is-svg svg { width: 100%; height: 100%; display: block; }
+#ot-status .logo-sub { color: var(--faint); font-weight: 500; margin-left: -4px; }
+#ot-status .site-nav .right { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 0.9375rem; }
+#ot-status .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px;
+  font: inherit; font-weight: 550; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  padding: 10px 20px; font-size: 0.9375rem; white-space: nowrap;
+}
+#ot-status .btn-line { border-color: var(--line-strong); background: var(--surface); color: var(--ink); }
+#ot-status .btn-line:hover { background: var(--sunken); }
+
+#ot-status .status-top { padding-block: 64px 40px; display: grid; gap: 14px; }
+#ot-status .status-top .state { display: flex; align-items: center; gap: 14px; }
+#ot-status .status-top .state i { width: 14px; height: 14px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 6px var(--good-soft); flex: none; }
+#ot-status .status-top .state.w i { background: var(--warn); box-shadow: 0 0 0 6px var(--warn-soft); }
+#ot-status .status-top .state.c i { background: var(--crit); box-shadow: 0 0 0 6px var(--crit-soft); }
+#ot-status .status-top h1 { font-size: var(--step-3); }
+#ot-status .status-top p { color: var(--faint); font-size: 0.9375rem; }
+#ot-status .status-top .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#ot-status .comps { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+#ot-status .comps:empty { min-height: 120px; }
+#ot-status .comp { padding: 20px 24px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+#ot-status .comp:last-child { border-bottom: 0; }
+#ot-status .comp .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#ot-status .comp .top b { font-weight: 600; }
+#ot-status .comp .top span { color: var(--good); font-size: 0.875rem; }
+#ot-status .comp .top span.w { color: var(--warn); }
+#ot-status .comp .top span.c { color: var(--crit); }
+#ot-status .bars { display: grid; grid-template-columns: repeat(90, minmax(0, 1fr)); gap: 2px; height: 30px; }
+#ot-status .bars i { border-radius: 2px; background: var(--good); opacity: 0.85; }
+#ot-status .bars i.w { background: var(--warn); opacity: 1; }
+#ot-status .bars i.c { background: var(--crit); opacity: 1; }
+#ot-status .bars i.n { background: var(--line); opacity: 1; }
+#ot-status .comp .foot { display: flex; justify-content: space-between; color: var(--faint); font-size: 0.75rem; }
+#ot-status .incidents { padding-block: 56px 96px; display: grid; gap: 18px; }
+#ot-status .incidents h2 { font-size: var(--step-2); }
+#ot-status .incs { display: grid; gap: 18px; }
+#ot-status .inc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: grid; gap: 14px; }
+#ot-status .inc.none p { color: var(--muted); }
+#ot-status .inc .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+#ot-status .inc .top b { font-weight: 600; }
+#ot-status .upd { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 18px; font-size: 0.9375rem; }
+#ot-status .upd dt { color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
+#ot-status .upd dd { margin: 0; color: var(--muted); }
+#ot-status .upd dd b { color: var(--ink); font-weight: 600; }
+#ot-status .chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 550; white-space: nowrap; }
+#ot-status .chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+#ot-status .chip.good { background: var(--good-soft); color: var(--good); }
+#ot-status .chip.warn { background: var(--warn-soft); color: var(--warn); }
+#ot-status .chip.crit { background: var(--crit-soft); color: var(--crit); }
+#ot-status .chip.idle { background: var(--sunken); color: var(--muted); }
+
+#ot-status .site-foot { border-top: 1px solid var(--line); }
+#ot-status .site-foot .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding-block: 28px; font-size: var(--step--1); color: var(--muted); }
+#ot-status .site-foot .wrap a { text-decoration: none; }
+#ot-status .site-foot .wrap a:hover { color: var(--ink); }
+#ot-status .site-foot .logo { color: var(--ink); font-size: 1.0625rem; }
+#ot-status .site-foot .spacer { margin-left: auto; }
+@media (max-width: 560px) {
+  #ot-status .site-nav .wrap { gap: 12px; min-height: 60px; }
+  #ot-status .site-nav .right { gap: 6px; }
+  .theme-switch { width: 26px; }
+  #ot-status .btn { padding: 8px 14px; }
+  #ot-status .btn .long { display: none; }
+  #ot-status .status-top { padding-block: 40px 28px; }
+  #ot-status .comp, #ot-status .inc { padding: 18px 16px; }
+  #ot-status .bars { gap: 1px; }
+  #ot-status .upd { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #ot-status .upd dd { margin-bottom: 8px; }
+  #ot-status .site-foot .spacer { margin-left: 0; }
+}
+
+/* The light/dark switch, the landing's own: one quiet icon button beside the subscribe button. */
+.theme-switch {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 8px; color: var(--faint);
+}
+.theme-switch:hover { color: var(--ink); background: var(--sunken); }
+.theme-switch:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.theme-switch svg { width: 17px; height: 17px; }
+.theme-switch .moon { display: none; }
+:root[data-theme="dark"] .theme-switch .sun { display: none; }
+:root[data-theme="dark"] .theme-switch .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-switch .moon { display: block; }
+}
+/* The theme change reveals itself as a slow circle from the switch, like the landing's and the app's. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal 950ms cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, calc(100% - 48px)) var(--reveal-y, 32px)); }
+  to { clip-path: circle(150vmax at var(--reveal-x, calc(100% - 48px)) var(--reveal-y, 32px)); }
+}
+
+/* Ottero's mark is terracotta on light, paper-white on dark (the reversed mark of the app). */
+:root[data-theme="dark"] #ot-status .logo-mark.is-svg { color: #F7F3EC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #ot-status .logo-mark.is-svg { color: #F7F3EC; } }
