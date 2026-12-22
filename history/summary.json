@@ -11,7 +11,7 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 501,
-    "timeDay": 501,
+    "timeDay": 623,
     "timeWeek": 501,
     "timeMonth": 501,
     "timeYear": 501,
@@ -22,17 +22,19 @@
     "url": "https://ottero.be/actuator/health",
     "icon": "https://icons.duckduckgo.com/ip3/ottero.be.ico",
     "slug": "ottero-api",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 423,
-    "timeDay": 423,
-    "timeWeek": 423,
-    "timeMonth": 423,
-    "timeYear": 423,
-    "dailyMinutesDown": {}
+    "time": 451,
+    "timeDay": 491,
+    "timeWeek": 451,
+    "timeMonth": 451,
+    "timeYear": 451,
+    "dailyMinutesDown": {
+      "2026-12-22": 0
+    }
   }
 ]
