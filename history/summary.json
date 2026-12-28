@@ -18,29 +18,21 @@
     "dailyMinutesDown": {}
   },
   {
-    "name": "Ottero API",
-    "url": "https://ottero.be/actuator/health",
+    "name": "Ottero server",
+    "url": "https://ottero.be/api/version",
     "icon": "https://icons.duckduckgo.com/ip3/ottero.be.ico",
-    "slug": "ottero-api",
-    "status": "down",
-    "uptime": "16.11%",
-    "uptimeDay": "0.00%",
-    "uptimeWeek": "16.11%",
-    "uptimeMonth": "16.11%",
-    "uptimeYear": "16.11%",
-    "time": 470,
-    "timeDay": 637,
-    "timeWeek": 470,
-    "timeMonth": 470,
-    "timeYear": 470,
-    "dailyMinutesDown": {
-      "2026-12-28": 316,
-      "2026-12-27": 1440,
-      "2026-12-26": 1440,
-      "2026-12-25": 1440,
-      "2026-12-24": 1440,
-      "2026-12-23": 1440,
-      "2026-12-22": 89
-    }
+    "slug": "ottero-server",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 431,
+    "timeDay": 431,
+    "timeWeek": 431,
+    "timeMonth": 431,
+    "timeYear": 431,
+    "dailyMinutesDown": {}
   }
 ]
