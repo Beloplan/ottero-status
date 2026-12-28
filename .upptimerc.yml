@@ -4,8 +4,9 @@ repo: ottero-status
 sites:
   - name: Ottero web app
     url: https://ottero.be/
-  - name: Ottero API
-    url: https://ottero.be/actuator/health
+  # The program's own version answer: /actuator is closed from outside on purpose, so it can never say "up" here.
+  - name: Ottero server
+    url: https://ottero.be/api/version
 
 status-website:
   cname: status.ottero.be
